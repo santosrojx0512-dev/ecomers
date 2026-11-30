@@ -1,6 +1,7 @@
 "use client"
 import { Avatar, Card } from "@heroui/react";
 import { Product } from "./api/products/data";
+import Link from "next/link";
 
 interface Props {
     product: Product; 
@@ -10,7 +11,7 @@ export function ProductCard({
     product,
 }: Props) {
     return (
-         <Card className="w-[200px] gap-2">
+    <Link href={`/products/${product.id}`}> <Card className="w-[200px] gap-2">
                      <img
                        alt={product.name}
                        className="pointer-events-none aspect-square w-14 rounded-2xl object-cover select-none"
@@ -33,6 +34,7 @@ export function ProductCard({
                        </Avatar>
                        <span className="text-xs">{product.description}</span>
                      </Card.Footer>
-                   </Card>
+                   </Card> 
+                   </Link>
     );
 }
